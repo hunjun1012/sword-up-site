@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>확률 공개 — 한 번만 더 : 검 키우기</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #0b0814; color: #f4ecd8; font: 16px/1.6 -apple-system, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 24px 16px 64px; }
+  h1 { font-size: 26px; margin: 8px 0 4px; }
+  h2 { font-size: 20px; margin: 40px 0 8px; padding-top: 16px; border-top: 2px solid #2a2042; color: #ffcf4a; }
+  h3 { font-size: 16px; margin: 20px 0 6px; color: #c9bfe8; }
+  p, li { color: #d8d0e8; }
+  .meta { color: #8a84a0; font-size: 13px; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; margin: 8px 0 12px; font-size: 14px; }
+  th, td { border: 1px solid #2a2042; padding: 6px 8px; text-align: left; white-space: nowrap; }
+  th { background: #1d1530; color: #c9bfe8; font-weight: 600; }
+  td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tbody tr:nth-child(even) { background: #120c1e; }
+  .note { background: #1a1329; border-left: 4px solid #ffcf4a; padding: 10px 14px; margin: 12px 0; }
+  nav a { color: #9cc4ff; margin-right: 12px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<main>
+<h1>확률 공개</h1>
+<p class="meta">한 번만 더 : 검 키우기 · 생성일 2026-12-19 · 데이터 24ee257aa3d0</p>
+<p>이 게임의 확률은 전부 여기에 적혀 있고, 게임 안의 화면에도 같은 값이 그대로 보입니다.
+숨겨진 확률이나 사람에 따라 달라지는 확률은 없습니다. 아래의 표는 게임이 실제로 쓰는 데이터 파일에서 자동으로 만든 것입니다.</p>
+<nav>
+  <a href="#upgrade">강화</a><a href="#effect">이펙트 뽑기</a><a href="#skill">검술 뽑기</a><a href="#engraving">각인</a><a href="#relic">유물</a><a href="#arena">결투장</a><a href="#other">그 밖의 확률</a><a href="#paid">유료 상품</a>
+</nav>
+
+<h2 id="upgrade">1. 강화</h2>
+<p>강화 한 번의 결과는 다섯 가지입니다: 파괴 · 하락 · 유지 · 성공(+1) · 대성공(+2 또는 +3).
+게임의 강화 화면에는 지금 레벨의 다섯 구간이 막대로 늘 표시됩니다.</p>
+<ul>
+  <li><b>퍼펙트</b>: 망치 과녁의 밝은 띠 안에서 내려치면, 성공했을 때 대성공이 될 비율이 높아집니다. 성공 자체의 확률(성공 + 대성공의 합)은 같습니다.</li>
+  <li><b>하락</b>은 레벨이 1 내려갑니다. <b>파괴</b>는 용에게 마지막으로 바친 레벨로 돌아갑니다 (환생으로 그보다 높은 레벨에서 시작했으면 그 시작 레벨로, 아직 바친 적이 없으면 +0 으로).</li>
+  <li><b>확정 성공(천장)</b>: 성공하지 못한 강화가 8번 이어지면 다음 강화는 반드시 성공합니다 (파괴·하락·유지 0%).</li>
+  <li><b>보호권</b>을 켜 두면 파괴가 나올 자리가 유지로 바뀝니다 (보호권 1개 소모). 파괴가 나올 확률 자체는 줄지 않고, 화면의 막대에도 파괴 칸이 방패 표시와 함께 그대로 남습니다.</li>
+  <li><b>용의 가호</b>: 한 번의 환생 사이에 검이 4번 파괴되면, 다음 환생까지는 파괴가 나와도 유지로 바뀝니다.</li>
+  <li>표의 "지금 레벨"은 강화하기 전의 레벨입니다. 첫 강화(+0)는 +1 ~ +9 와 같습니다.</li>
+  <li>검의 <b>각인</b>에 따라 일부 확률이 달라질 수 있습니다 (4절). 그때도 게임 화면의 막대에는 달라진 실제 확률이 보입니다.</li>
+</ul>
+<div class="scroll">
+<table>
+<thead><tr><th>지금 레벨</th><th>파괴</th><th>하락</th><th>유지</th><th>성공 +1</th><th>대성공 +2</th><th>대성공 +3</th><th>퍼펙트: 성공 +1</th><th>퍼펙트: +2</th><th>퍼펙트: +3</th></tr></thead>
+<tbody>
+<tr><td>+1 ~ +9</td><td class="n">0%</td><td class="n">0%</td><td class="n">0%</td><td class="n">94%</td><td class="n">5%</td><td class="n">1%</td><td class="n">85%</td><td class="n">12.5%</td><td class="n">2.5%</td></tr>
+<tr><td>+10</td><td class="n">0%</td><td class="n">0%</td><td class="n">10%</td><td class="n">84.6%</td><td class="n">4.5%</td><td class="n">0.9%</td><td class="n">76.5%</td><td class="n">11.25%</td><td class="n">2.25%</td></tr>
+<tr><td>+11</td><td class="n">0%</td><td class="n">0%</td><td class="n">11.58%</td><td class="n">83.12%</td><td class="n">4.42%</td><td class="n">0.88%</td><td class="n">75.16%</td><td class="n">11.05%</td><td class="n">2.21%</td></tr>
+<tr><td>+12</td><td class="n">0%</td><td class="n">0%</td><td class="n">13.16%</td><td class="n">81.63%</td><td class="n">4.34%</td><td class="n">0.87%</td><td class="n">73.82%</td><td class="n">10.86%</td><td class="n">2.17%</td></tr>
+<tr><td>+13</td><td class="n">0%</td><td class="n">0%</td><td class="n">14.74%</td><td class="n">80.15%</td><td class="n">4.26%</td><td class="n">0.85%</td><td class="n">72.47%</td><td class="n">10.66%</td><td class="n">2.13%</td></tr>
+<tr><td>+14</td><td class="n">0%</td><td class="n">0%</td><td class="n">16.32%</td><td class="n">78.66%</td><td class="n">4.18%</td><td class="n">0.84%</td><td class="n">71.13%</td><td class="n">10.46%</td><td class="n">2.09%</td></tr>
+<tr><td>+15</td><td class="n">0%</td><td class="n">0%</td><td class="n">17.9%</td><td class="n">77.18%</td><td class="n">4.11%</td><td class="n">0.82%</td><td class="n">69.79%</td><td class="n">10.26%</td><td class="n">2.05%</td></tr>
+<tr><td>+16</td><td class="n">0%</td><td class="n">0%</td><td class="n">19.48%</td><td class="n">75.69%</td><td class="n">4.03%</td><td class="n">0.81%</td><td class="n">68.45%</td><td class="n">10.07%</td><td class="n">2.01%</td></tr>
+<tr><td>+17</td><td class="n">0%</td><td class="n">0%</td><td class="n">21.05%</td><td class="n">74.21%</td><td class="n">3.95%</td><td class="n">0.79%</td><td class="n">67.1%</td><td class="n">9.87%</td><td class="n">1.97%</td></tr>
+<tr><td>+18</td><td class="n">0%</td><td class="n">0%</td><td class="n">22.63%</td><td class="n">72.72%</td><td class="n">3.87%</td><td class="n">0.77%</td><td class="n">65.76%</td><td class="n">9.67%</td><td class="n">1.93%</td></tr>
+<tr><td>+19</td><td class="n">0%</td><td class="n">0%</td><td class="n">24.21%</td><td class="n">71.24%</td><td class="n">3.79%</td><td class="n">0.76%</td><td class="n">64.42%</td><td class="n">9.47%</td><td class="n">1.89%</td></tr>
+<tr><td>+20</td><td class="n">0%</td><td class="n">0%</td><td class="n">25.79%</td><td class="n">69.75%</td><td class="n">3.71%</td><td class="n">0.74%</td><td class="n">63.08%</td><td class="n">9.28%</td><td class="n">1.86%</td></tr>
+<tr><td>+21</td><td class="n">0%</td><td class="n">0%</td><td class="n">27.37%</td><td class="n">68.27%</td><td class="n">3.63%</td><td class="n">0.73%</td><td class="n">61.73%</td><td class="n">9.08%</td><td class="n">1.82%</td></tr>
+<tr><td>+22</td><td class="n">0%</td><td class="n">0%</td><td class="n">28.95%</td><td class="n">66.79%</td><td class="n">3.55%</td><td class="n">0.71%</td><td class="n">60.39%</td><td class="n">8.88%</td><td class="n">1.78%</td></tr>
+<tr><td>+23</td><td class="n">0%</td><td class="n">0%</td><td class="n">30.53%</td><td class="n">65.3%</td><td class="n">3.47%</td><td class="n">0.69%</td><td class="n">59.05%</td><td class="n">8.68%</td><td class="n">1.74%</td></tr>
+<tr><td>+24</td><td class="n">0%</td><td class="n">0%</td><td class="n">32.11%</td><td class="n">63.82%</td><td class="n">3.39%</td><td class="n">0.68%</td><td class="n">57.71%</td><td class="n">8.49%</td><td class="n">1.7%</td></tr>
+<tr><td>+25</td><td class="n">0%</td><td class="n">5%</td><td class="n">28.68%</td><td class="n">62.34%</td><td class="n">3.32%</td><td class="n">0.66%</td><td class="n">56.37%</td><td class="n">8.29%</td><td class="n">1.66%</td></tr>
+<tr><td>+26</td><td class="n">0%</td><td class="n">5%</td><td class="n">30.26%</td><td class="n">60.86%</td><td class="n">3.24%</td><td class="n">0.65%</td><td class="n">55.03%</td><td class="n">8.09%</td><td class="n">1.62%</td></tr>
+<tr><td>+27</td><td class="n">0%</td><td class="n">5%</td><td class="n">31.84%</td><td class="n">59.37%</td><td class="n">3.16%</td><td class="n">0.63%</td><td class="n">53.69%</td><td class="n">7.89%</td><td class="n">1.58%</td></tr>
+<tr><td>+28</td><td class="n">0%</td><td class="n">5%</td><td class="n">33.42%</td><td class="n">57.89%</td><td class="n">3.08%</td><td class="n">0.62%</td><td class="n">52.34%</td><td class="n">7.7%</td><td class="n">1.54%</td></tr>
+<tr><td>+29</td><td class="n">0%</td><td class="n">5%</td><td class="n">35%</td><td class="n">56.4%</td><td class="n">3%</td><td class="n">0.6%</td><td class="n">51%</td><td class="n">7.5%</td><td class="n">1.5%</td></tr>
+<tr><td>+30</td><td class="n">0%</td><td class="n">8%</td><td class="n">32%</td><td class="n">56.4%</td><td class="n">3%</td><td class="n">0.6%</td><td class="n">51%</td><td class="n">7.5%</td><td class="n">1.5%</td></tr>
+<tr><td>+31</td><td class="n">0%</td><td class="n">8%</td><td class="n">32.95%</td><td class="n">55.51%</td><td class="n">2.95%</td><td class="n">0.59%</td><td class="n">50.19%</td><td class="n">7.38%</td><td class="n">1.48%</td></tr>
+<tr><td>+32</td><td class="n">0%</td><td class="n">8%</td><td class="n">33.9%</td><td class="n">54.62%</td><td class="n">2.91%</td><td class="n">0.58%</td><td class="n">49.39%</td><td class="n">7.26%</td><td class="n">1.45%</td></tr>
+<tr><td>+33</td><td class="n">0%</td><td class="n">8%</td><td class="n">34.84%</td><td class="n">53.73%</td><td class="n">2.86%</td><td class="n">0.57%</td><td class="n">48.58%</td><td class="n">7.14%</td><td class="n">1.43%</td></tr>
+<tr><td>+34</td><td class="n">0%</td><td class="n">8%</td><td class="n">35.79%</td><td class="n">52.84%</td><td class="n">2.81%</td><td class="n">0.56%</td><td class="n">47.78%</td><td class="n">7.03%</td><td class="n">1.41%</td></tr>
+<tr><td>+35</td><td class="n">0%</td><td class="n">8%</td><td class="n">36.74%</td><td class="n">51.95%</td><td class="n">2.76%</td><td class="n">0.55%</td><td class="n">46.97%</td><td class="n">6.91%</td><td class="n">1.38%</td></tr>
+<tr><td>+36</td><td class="n">0%</td><td class="n">8%</td><td class="n">37.69%</td><td class="n">51.05%</td><td class="n">2.72%</td><td class="n">0.54%</td><td class="n">46.17%</td><td class="n">6.79%</td><td class="n">1.36%</td></tr>
+<tr><td>+37</td><td class="n">0%</td><td class="n">8%</td><td class="n">38.63%</td><td class="n">50.16%</td><td class="n">2.67%</td><td class="n">0.53%</td><td class="n">45.36%</td><td class="n">6.67%</td><td class="n">1.33%</td></tr>
+<tr><td>+38</td><td class="n">0%</td><td class="n">8%</td><td class="n">39.58%</td><td class="n">49.27%</td><td class="n">2.62%</td><td class="n">0.52%</td><td class="n">44.56%</td><td class="n">6.55%</td><td class="n">1.31%</td></tr>
+<tr><td>+39</td><td class="n">0%</td><td class="n">8%</td><td class="n">40.53%</td><td class="n">48.38%</td><td class="n">2.57%</td><td class="n">0.51%</td><td class="n">43.75%</td><td class="n">6.43%</td><td class="n">1.29%</td></tr>
+<tr><td>+40</td><td class="n">1%</td><td class="n">8%</td><td class="n">40.47%</td><td class="n">47.5%</td><td class="n">2.53%</td><td class="n">0.51%</td><td class="n">42.95%</td><td class="n">6.32%</td><td class="n">1.26%</td></tr>
+<tr><td>+41</td><td class="n">1%</td><td class="n">8%</td><td class="n">41.42%</td><td class="n">46.61%</td><td class="n">2.48%</td><td class="n">0.5%</td><td class="n">42.14%</td><td class="n">6.2%</td><td class="n">1.24%</td></tr>
+<tr><td>+42</td><td class="n">1%</td><td class="n">8%</td><td class="n">42.37%</td><td class="n">45.72%</td><td class="n">2.43%</td><td class="n">0.49%</td><td class="n">41.34%</td><td class="n">6.08%</td><td class="n">1.22%</td></tr>
+<tr><td>+43</td><td class="n">1%</td><td class="n">8%</td><td class="n">43.31%</td><td class="n">44.83%</td><td class="n">2.38%</td><td class="n">0.48%</td><td class="n">40.53%</td><td class="n">5.96%</td><td class="n">1.19%</td></tr>
+<tr><td>+44</td><td class="n">1%</td><td class="n">8%</td><td class="n">44.26%</td><td class="n">43.93%</td><td class="n">2.34%</td><td class="n">0.47%</td><td class="n">39.73%</td><td class="n">5.84%</td><td class="n">1.17%</td></tr>
+<tr><td>+45</td><td class="n">1%</td><td class="n">8%</td><td class="n">45.21%</td><td class="n">43.04%</td><td class="n">2.29%</td><td class="n">0.46%</td><td class="n">38.92%</td><td class="n">5.72%</td><td class="n">1.14%</td></tr>
+<tr><td>+46</td><td class="n">1%</td><td class="n">8%</td><td class="n">46.16%</td><td class="n">42.15%</td><td class="n">2.24%</td><td class="n">0.45%</td><td class="n">38.12%</td><td class="n">5.61%</td><td class="n">1.12%</td></tr>
+<tr><td>+47</td><td class="n">1%</td><td class="n">8%</td><td class="n">47.1%</td><td class="n">41.26%</td><td class="n">2.19%</td><td class="n">0.44%</td><td class="n">37.31%</td><td class="n">5.49%</td><td class="n">1.1%</td></tr>
+<tr><td>+48</td><td class="n">1%</td><td class="n">8%</td><td class="n">48.05%</td><td class="n">40.37%</td><td class="n">2.15%</td><td class="n">0.43%</td><td class="n">36.51%</td><td class="n">5.37%</td><td class="n">1.07%</td></tr>
+<tr><td>+49</td><td class="n">1%</td><td class="n">8%</td><td class="n">49%</td><td class="n">39.48%</td><td class="n">2.1%</td><td class="n">0.42%</td><td class="n">35.7%</td><td class="n">5.25%</td><td class="n">1.05%</td></tr>
+<tr><td>+50</td><td class="n">1%</td><td class="n">10%</td><td class="n">47%</td><td class="n">39.48%</td><td class="n">2.1%</td><td class="n">0.42%</td><td class="n">35.7%</td><td class="n">5.25%</td><td class="n">1.05%</td></tr>
+<tr><td>+51</td><td class="n">1%</td><td class="n">10%</td><td class="n">47.86%</td><td class="n">38.67%</td><td class="n">2.06%</td><td class="n">0.41%</td><td class="n">34.97%</td><td class="n">5.14%</td><td class="n">1.03%</td></tr>
+<tr><td>+52</td><td class="n">1%</td><td class="n">10%</td><td class="n">48.71%</td><td class="n">37.87%</td><td class="n">2.01%</td><td class="n">0.4%</td><td class="n">34.24%</td><td class="n">5.04%</td><td class="n">1.01%</td></tr>
+<tr><td>+53</td><td class="n">1%</td><td class="n">10%</td><td class="n">49.57%</td><td class="n">37.06%</td><td class="n">1.97%</td><td class="n">0.39%</td><td class="n">33.51%</td><td class="n">4.93%</td><td class="n">0.99%</td></tr>
+<tr><td>+54</td><td class="n">1%</td><td class="n">10%</td><td class="n">50.43%</td><td class="n">36.26%</td><td class="n">1.93%</td><td class="n">0.39%</td><td class="n">32.79%</td><td class="n">4.82%</td><td class="n">0.96%</td></tr>
+<tr><td>+55</td><td class="n">1%</td><td class="n">10%</td><td class="n">51.29%</td><td class="n">35.45%</td><td class="n">1.89%</td><td class="n">0.38%</td><td class="n">32.06%</td><td class="n">4.71%</td><td class="n">0.94%</td></tr>
+<tr><td>+56</td><td class="n">1%</td><td class="n">10%</td><td class="n">52.14%</td><td class="n">34.65%</td><td class="n">1.84%</td><td class="n">0.37%</td><td class="n">31.33%</td><td class="n">4.61%</td><td class="n">0.92%</td></tr>
+<tr><td>+57</td><td class="n">1%</td><td class="n">10%</td><td class="n">53%</td><td class="n">33.84%</td><td class="n">1.8%</td><td class="n">0.36%</td><td class="n">30.6%</td><td class="n">4.5%</td><td class="n">0.9%</td></tr>
+<tr><td>+58</td><td class="n">1%</td><td class="n">10%</td><td class="n">53.86%</td><td class="n">33.03%</td><td class="n">1.76%</td><td class="n">0.35%</td><td class="n">29.87%</td><td class="n">4.39%</td><td class="n">0.88%</td></tr>
+<tr><td>+59</td><td class="n">1%</td><td class="n">10%</td><td class="n">54.71%</td><td class="n">32.23%</td><td class="n">1.71%</td><td class="n">0.34%</td><td class="n">29.14%</td><td class="n">4.29%</td><td class="n">0.86%</td></tr>
+<tr><td>+60</td><td class="n">1%</td><td class="n">10%</td><td class="n">55.57%</td><td class="n">31.42%</td><td class="n">1.67%</td><td class="n">0.33%</td><td class="n">28.41%</td><td class="n">4.18%</td><td class="n">0.84%</td></tr>
+<tr><td>+61</td><td class="n">1%</td><td class="n">10%</td><td class="n">56.43%</td><td class="n">30.62%</td><td class="n">1.63%</td><td class="n">0.33%</td><td class="n">27.69%</td><td class="n">4.07%</td><td class="n">0.81%</td></tr>
+<tr><td>+62</td><td class="n">1%</td><td class="n">10%</td><td class="n">57.29%</td><td class="n">29.81%</td><td class="n">1.59%</td><td class="n">0.32%</td><td class="n">26.96%</td><td class="n">3.96%</td><td class="n">0.79%</td></tr>
+<tr><td>+63</td><td class="n">1%</td><td class="n">10%</td><td class="n">58.14%</td><td class="n">29.01%</td><td class="n">1.54%</td><td class="n">0.31%</td><td class="n">26.23%</td><td class="n">3.86%</td><td class="n">0.77%</td></tr>
+<tr><td>+64 ~ +65</td><td class="n">1%</td><td class="n">10%</td><td class="n">59%</td><td class="n">28.2%</td><td class="n">1.5%</td><td class="n">0.3%</td><td class="n">25.5%</td><td class="n">3.75%</td><td class="n">0.75%</td></tr>
+<tr><td>+66</td><td class="n">1%</td><td class="n">10%</td><td class="n">59.71%</td><td class="n">27.53%</td><td class="n">1.46%</td><td class="n">0.29%</td><td class="n">24.89%</td><td class="n">3.66%</td><td class="n">0.73%</td></tr>
+<tr><td>+67</td><td class="n">1%</td><td class="n">10%</td><td class="n">60.43%</td><td class="n">26.86%</td><td class="n">1.43%</td><td class="n">0.29%</td><td class="n">24.29%</td><td class="n">3.57%</td><td class="n">0.71%</td></tr>
+<tr><td>+68</td><td class="n">1%</td><td class="n">10%</td><td class="n">61.14%</td><td class="n">26.19%</td><td class="n">1.39%</td><td class="n">0.28%</td><td class="n">23.68%</td><td class="n">3.48%</td><td class="n">0.7%</td></tr>
+<tr><td>+69</td><td class="n">1%</td><td class="n">10%</td><td class="n">61.86%</td><td class="n">25.51%</td><td class="n">1.36%</td><td class="n">0.27%</td><td class="n">23.07%</td><td class="n">3.39%</td><td class="n">0.68%</td></tr>
+<tr><td>+70</td><td class="n">1%</td><td class="n">10%</td><td class="n">62.57%</td><td class="n">24.84%</td><td class="n">1.32%</td><td class="n">0.26%</td><td class="n">22.46%</td><td class="n">3.3%</td><td class="n">0.66%</td></tr>
+<tr><td>+71</td><td class="n">1%</td><td class="n">10%</td><td class="n">63.29%</td><td class="n">24.17%</td><td class="n">1.29%</td><td class="n">0.26%</td><td class="n">21.86%</td><td class="n">3.21%</td><td class="n">0.64%</td></tr>
+<tr><td>+72</td><td class="n">1%</td><td class="n">10%</td><td class="n">64%</td><td class="n">23.5%</td><td class="n">1.25%</td><td class="n">0.25%</td><td class="n">21.25%</td><td class="n">3.12%</td><td class="n">0.62%</td></tr>
+<tr><td>+73</td><td class="n">1%</td><td class="n">10%</td><td class="n">64.71%</td><td class="n">22.83%</td><td class="n">1.21%</td><td class="n">0.24%</td><td class="n">20.64%</td><td class="n">3.04%</td><td class="n">0.61%</td></tr>
+<tr><td>+74</td><td class="n">1%</td><td class="n">10%</td><td class="n">65.43%</td><td class="n">22.16%</td><td class="n">1.18%</td><td class="n">0.24%</td><td class="n">20.04%</td><td class="n">2.95%</td><td class="n">0.59%</td></tr>
+<tr><td>+75</td><td class="n">1%</td><td class="n">10%</td><td class="n">66.14%</td><td class="n">21.49%</td><td class="n">1.14%</td><td class="n">0.23%</td><td class="n">19.43%</td><td class="n">2.86%</td><td class="n">0.57%</td></tr>
+<tr><td>+76</td><td class="n">1%</td><td class="n">10%</td><td class="n">66.86%</td><td class="n">20.81%</td><td class="n">1.11%</td><td class="n">0.22%</td><td class="n">18.82%</td><td class="n">2.77%</td><td class="n">0.55%</td></tr>
+<tr><td>+77</td><td class="n">1%</td><td class="n">10%</td><td class="n">67.57%</td><td class="n">20.14%</td><td class="n">1.07%</td><td class="n">0.21%</td><td class="n">18.21%</td><td class="n">2.68%</td><td class="n">0.54%</td></tr>
+<tr><td>+78</td><td class="n">1%</td><td class="n">10%</td><td class="n">68.29%</td><td class="n">19.47%</td><td class="n">1.04%</td><td class="n">0.21%</td><td class="n">17.61%</td><td class="n">2.59%</td><td class="n">0.52%</td></tr>
+<tr><td>+79</td><td class="n">1%</td><td class="n">10%</td><td class="n">69%</td><td class="n">18.8%</td><td class="n">1%</td><td class="n">0.2%</td><td class="n">17%</td><td class="n">2.5%</td><td class="n">0.5%</td></tr>
+<tr><td>+80</td><td class="n">2%</td><td class="n">10%</td><td class="n">68%</td><td class="n">18.8%</td><td class="n">1%</td><td class="n">0.2%</td><td class="n">17%</td><td class="n">2.5%</td><td class="n">0.5%</td></tr>
+<tr><td>+81</td><td class="n">2%</td><td class="n">10%</td><td class="n">68.57%</td><td class="n">18.26%</td><td class="n">0.97%</td><td class="n">0.19%</td><td class="n">16.51%</td><td class="n">2.43%</td><td class="n">0.49%</td></tr>
+<tr><td>+82</td><td class="n">2%</td><td class="n">10%</td><td class="n">69.14%</td><td class="n">17.73%</td><td class="n">0.94%</td><td class="n">0.19%</td><td class="n">16.03%</td><td class="n">2.36%</td><td class="n">0.47%</td></tr>
+<tr><td>+83</td><td class="n">2%</td><td class="n">10%</td><td class="n">69.71%</td><td class="n">17.19%</td><td class="n">0.91%</td><td class="n">0.18%</td><td class="n">15.54%</td><td class="n">2.29%</td><td class="n">0.46%</td></tr>
+<tr><td>+84</td><td class="n">2%</td><td class="n">10%</td><td class="n">70.29%</td><td class="n">16.65%</td><td class="n">0.89%</td><td class="n">0.18%</td><td class="n">15.06%</td><td class="n">2.21%</td><td class="n">0.44%</td></tr>
+<tr><td>+85</td><td class="n">2%</td><td class="n">10%</td><td class="n">70.86%</td><td class="n">16.11%</td><td class="n">0.86%</td><td class="n">0.17%</td><td class="n">14.57%</td><td class="n">2.14%</td><td class="n">0.43%</td></tr>
+<tr><td>+86</td><td class="n">2%</td><td class="n">10%</td><td class="n">71.43%</td><td class="n">15.58%</td><td class="n">0.83%</td><td class="n">0.17%</td><td class="n">14.09%</td><td class="n">2.07%</td><td class="n">0.41%</td></tr>
+<tr><td>+87</td><td class="n">2%</td><td class="n">10%</td><td class="n">72%</td><td class="n">15.04%</td><td class="n">0.8%</td><td class="n">0.16%</td><td class="n">13.6%</td><td class="n">2%</td><td class="n">0.4%</td></tr>
+<tr><td>+88</td><td class="n">2%</td><td class="n">10%</td><td class="n">72.57%</td><td class="n">14.5%</td><td class="n">0.77%</td><td class="n">0.15%</td><td class="n">13.11%</td><td class="n">1.93%</td><td class="n">0.39%</td></tr>
+<tr><td>+89</td><td class="n">2%</td><td class="n">10%</td><td class="n">73.14%</td><td class="n">13.97%</td><td class="n">0.74%</td><td class="n">0.15%</td><td class="n">12.63%</td><td class="n">1.86%</td><td class="n">0.37%</td></tr>
+<tr><td>+90</td><td class="n">2%</td><td class="n">10%</td><td class="n">73.71%</td><td class="n">13.43%</td><td class="n">0.71%</td><td class="n">0.14%</td><td class="n">12.14%</td><td class="n">1.79%</td><td class="n">0.36%</td></tr>
+<tr><td>+91</td><td class="n">2%</td><td class="n">10%</td><td class="n">74.29%</td><td class="n">12.89%</td><td class="n">0.69%</td><td class="n">0.14%</td><td class="n">11.66%</td><td class="n">1.71%</td><td class="n">0.34%</td></tr>
+<tr><td>+92</td><td class="n">2%</td><td class="n">10%</td><td class="n">74.86%</td><td class="n">12.35%</td><td class="n">0.66%</td><td class="n">0.13%</td><td class="n">11.17%</td><td class="n">1.64%</td><td class="n">0.33%</td></tr>
+<tr><td>+93</td><td class="n">2%</td><td class="n">10%</td><td class="n">75.43%</td><td class="n">11.82%</td><td class="n">0.63%</td><td class="n">0.13%</td><td class="n">10.69%</td><td class="n">1.57%</td><td class="n">0.31%</td></tr>
+<tr><td>+94</td><td class="n">2%</td><td class="n">10%</td><td class="n">76%</td><td class="n">11.28%</td><td class="n">0.6%</td><td class="n">0.12%</td><td class="n">10.2%</td><td class="n">1.5%</td><td class="n">0.3%</td></tr>
+<tr><td>+95</td><td class="n">4%</td><td class="n">10%</td><td class="n">74%</td><td class="n">11.28%</td><td class="n">0.6%</td><td class="n">0.12%</td><td class="n">10.2%</td><td class="n">1.5%</td><td class="n">0.3%</td></tr>
+<tr><td>+96</td><td class="n">4%</td><td class="n">10%</td><td class="n">74.5%</td><td class="n">10.81%</td><td class="n">0.57%</td><td class="n">0.11%</td><td class="n">9.77%</td><td class="n">1.44%</td><td class="n">0.29%</td></tr>
+<tr><td>+97</td><td class="n">4%</td><td class="n">10%</td><td class="n">75%</td><td class="n">10.34%</td><td class="n">0.55%</td><td class="n">0.11%</td><td class="n">9.35%</td><td class="n">1.38%</td><td class="n">0.28%</td></tr>
+<tr><td>+98</td><td class="n">4%</td><td class="n">10%</td><td class="n">75.5%</td><td class="n">9.87%</td><td class="n">0.53%</td><td class="n">0.1%</td><td class="n">8.92%</td><td class="n">1.31%</td><td class="n">0.26%</td></tr>
+<tr><td>+99</td><td class="n">4%</td><td class="n">10%</td><td class="n">76%</td><td class="n">9.4%</td><td class="n">0.5%</td><td class="n">0.1%</td><td class="n">8.5%</td><td class="n">1.25%</td><td class="n">0.25%</td></tr>
+<tr><td>+100</td><td class="n">4%</td><td class="n">10%</td><td class="n">76.5%</td><td class="n">8.93%</td><td class="n">0.48%</td><td class="n">0.1%</td><td class="n">8.08%</td><td class="n">1.19%</td><td class="n">0.24%</td></tr>
+<tr><td>+101</td><td class="n">4%</td><td class="n">10%</td><td class="n">77%</td><td class="n">8.46%</td><td class="n">0.45%</td><td class="n">0.09%</td><td class="n">7.65%</td><td class="n">1.12%</td><td class="n">0.23%</td></tr>
+<tr><td>+102</td><td class="n">4%</td><td class="n">10%</td><td class="n">77.5%</td><td class="n">7.99%</td><td class="n">0.43%</td><td class="n">0.09%</td><td class="n">7.22%</td><td class="n">1.06%</td><td class="n">0.21%</td></tr>
+<tr><td>+103</td><td class="n">4%</td><td class="n">10%</td><td class="n">78%</td><td class="n">7.52%</td><td class="n">0.4%</td><td class="n">0.08%</td><td class="n">6.8%</td><td class="n">1%</td><td class="n">0.2%</td></tr>
+<tr><td>+104</td><td class="n">4%</td><td class="n">10%</td><td class="n">78.5%</td><td class="n">7.05%</td><td class="n">0.38%</td><td class="n">0.08%</td><td class="n">6.38%</td><td class="n">0.94%</td><td class="n">0.19%</td></tr>
+<tr><td>+105</td><td class="n">4%</td><td class="n">10%</td><td class="n">79%</td><td class="n">6.58%</td><td class="n">0.35%</td><td class="n">0.07%</td><td class="n">5.95%</td><td class="n">0.87%</td><td class="n">0.18%</td></tr>
+<tr><td>+106</td><td class="n">4%</td><td class="n">10%</td><td class="n">79.5%</td><td class="n">6.11%</td><td class="n">0.33%</td><td class="n">0.07%</td><td class="n">5.53%</td><td class="n">0.81%</td><td class="n">0.16%</td></tr>
+<tr><td>+107</td><td class="n">4%</td><td class="n">10%</td><td class="n">80%</td><td class="n">5.64%</td><td class="n">0.3%</td><td class="n">0.06%</td><td class="n">5.1%</td><td class="n">0.75%</td><td class="n">0.15%</td></tr>
+<tr><td>+108</td><td class="n">4%</td><td class="n">10%</td><td class="n">80.5%</td><td class="n">5.17%</td><td class="n">0.28%</td><td class="n">0.06%</td><td class="n">4.68%</td><td class="n">0.69%</td><td class="n">0.14%</td></tr>
+<tr><td>+109 이상</td><td class="n">4%</td><td class="n">10%</td><td class="n">81%</td><td class="n">4.7%</td><td class="n">0.25%</td><td class="n">0.05%</td><td class="n">4.25%</td><td class="n">0.62%</td><td class="n">0.12%</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="effect">2. 이펙트 뽑기 (불씨)</h2>
+<p>불씨 10개로 한 번 뽑습니다. 불씨는 플레이로 얻고, <b>유료 상품(불씨 묶음 · 불씨 카드 · 성장 패키지 · 스타터팩 · 시즌 패스 유료 트랙)으로도 얻습니다</b> — 유료로 얻은 불씨로 뽑아도 확률은 같습니다.
+자리마다 장착한 이펙트 하나가 「착용 효과」(검신 공격력 · 오라 골드 획득 · 궤적 보스 피해)를 주고, 가지고 있는 이펙트의 수와 등급에 따라 「보유 효과」(능력치)가 붙습니다. 보유 효과의 상한은 결제 없이 닿을 수 있습니다.</p>
+<ul>
+  <li><b>천장</b>: 전설이 나오지 않은 뽑기가 79번 이어지면 80번째는 반드시 전설입니다.</li>
+  <li><b>10연 뽑기</b>(불씨 100개): 10번을 한꺼번에 뽑으며, 그 가운데 적어도 하나는 희귀 이상입니다.</li>
+  <li><b>첫 뽑기</b>는 희귀 이상이 나옵니다.</li>
+  <li>등급을 먼저 정하고, 그 등급 안에서는 모든 품목이 같은 확률로 나옵니다. 이미 가진 것이 나오면 조각이 되고, 그 이펙트의 별도 오릅니다.</li>
+  <li><b>별(겹침)</b>: 같은 이펙트를 누적 1 · 2 · 4 · 7 · 12장 얻으면 ★1~★5. ★5 뒤의 겹침은 등급 순 불씨 2 / 5 / 12 / 30개로 돌려줍니다.</li>
+  <li><b>조각으로 별 올리기</b>: 가진 이펙트 한 장 = 등급 순 조각 10 / 30 / 100 / 150개 (확률이 없는 교환입니다).</li>
+</ul>
+<h3>등급별 확률</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>등급</th><th>확률</th><th>품목 수</th><th>품목 하나의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="n">75%</td><td class="n">18종</td><td class="n">4.1667%</td></tr>
+<tr><td>희귀</td><td class="n">19%</td><td class="n">18종</td><td class="n">1.0556%</td></tr>
+<tr><td>영웅</td><td class="n">5%</td><td class="n">21종</td><td class="n">0.2381%</td></tr>
+<tr><td>전설</td><td class="n">1%</td><td class="n">6종</td><td class="n">0.1667%</td></tr>
+</tbody>
+</table>
+</div>
+<h3>품목별 확률 (63종)</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>이름</th><th>자리</th><th>등급</th><th>확률</th></tr></thead>
+<tbody>
+<tr><td>별빛 검신</td><td>검신</td><td>전설</td><td class="n">0.1667%</td></tr>
+<tr><td>용린 검신</td><td>검신</td><td>전설</td><td class="n">0.1667%</td></tr>
+<tr><td>일식</td><td>오라</td><td>전설</td><td class="n">0.1667%</td></tr>
+<tr><td>황금 폭풍</td><td>오라</td><td>전설</td><td class="n">0.1667%</td></tr>
+<tr><td>오로라 궤적</td><td>궤적</td><td>전설</td><td class="n">0.1667%</td></tr>
+<tr><td>혜성 궤적</td><td>궤적</td><td>전설</td><td class="n">0.1667%</td></tr>
+<tr><td>맹독 검신</td><td>검신</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>서리 검신</td><td>검신</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>심연 검신</td><td>검신</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>용암 검신</td><td>검신</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>태양 검신</td><td>검신</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>프리즘 검신</td><td>검신</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>핏빛 검신</td><td>검신</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>뇌운</td><td>오라</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>독안개</td><td>오라</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>망령의 숨</td><td>오라</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>별똥별</td><td>오라</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>보랏빛 소용돌이</td><td>오라</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>서리 고리</td><td>오라</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>핏빛 달무리</td><td>오라</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>맹독 궤적</td><td>궤적</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>번개 궤적</td><td>궤적</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>서리 궤적</td><td>궤적</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>심연 궤적</td><td>궤적</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>유령 궤적</td><td>궤적</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>태양 궤적</td><td>궤적</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>핏빛 궤적</td><td>궤적</td><td>영웅</td><td class="n">0.2381%</td></tr>
+<tr><td>백은 검신</td><td>검신</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>비취 검신</td><td>검신</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>자수정 검신</td><td>검신</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>장밋빛 금 검신</td><td>검신</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>코발트 검신</td><td>검신</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>흑요석 검신</td><td>검신</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>꽃잎 오라</td><td>오라</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>낙엽 오라</td><td>오라</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>눈보라 오라</td><td>오라</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>물방울 오라</td><td>오라</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>반딧불 오라</td><td>오라</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>불꽃 오라</td><td>오라</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>보랏빛 궤적</td><td>궤적</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>붉은 궤적</td><td>궤적</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>에메랄드 궤적</td><td>궤적</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>장밋빛 궤적</td><td>궤적</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>푸른 궤적</td><td>궤적</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>호박빛 궤적</td><td>궤적</td><td>희귀</td><td class="n">1.0556%</td></tr>
+<tr><td>구리 검신</td><td>검신</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>무쇠 검신</td><td>검신</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>뼈 검신</td><td>검신</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>이끼 검신</td><td>검신</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>점판암 검신</td><td>검신</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>청동 검신</td><td>검신</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>그을음 오라</td><td>오라</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>꽃가루 오라</td><td>오라</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>먼지 오라</td><td>오라</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>이슬 오라</td><td>오라</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>잔불 오라</td><td>오라</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>잿가루 오라</td><td>오라</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>굵은 궤적</td><td>궤적</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>녹슨 궤적</td><td>궤적</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>모랫빛 궤적</td><td>궤적</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>연기 궤적</td><td>궤적</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>이끼빛 궤적</td><td>궤적</td><td>일반</td><td class="n">4.1667%</td></tr>
+<tr><td>잿빛 궤적</td><td>궤적</td><td>일반</td><td class="n">4.1667%</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="skill">3. 검술 뽑기 (검술서)</h2>
+<p>검술서 1장으로 한 번 뽑습니다. 검술서는 던전·일일 미션·시즌 패스에서 얻고, 일부 유료 상품에도 들어 있습니다 (6절).</p>
+<ul>
+  <li><b>천장</b>: 전설이 나오지 않은 뽑기가 59번 이어지면 60번째는 반드시 전설입니다.</li>
+  <li><b>10연 뽑기</b>: 적어도 하나는 희귀 이상입니다.</li>
+  <li>이미 가진 검술이 나오면 그 검술의 레벨업 재료가 됩니다. 최대 레벨을 넘긴 중복은 잔편으로 바뀌고, 잔편이 30개 모일 때마다 검술서 1장이 됩니다.</li>
+</ul>
+<h3>등급별 확률</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>등급</th><th>확률</th><th>검술 수</th><th>검술 하나의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="n">60%</td><td class="n">4종</td><td class="n">15%</td></tr>
+<tr><td>희귀</td><td class="n">30%</td><td class="n">5종</td><td class="n">6%</td></tr>
+<tr><td>영웅</td><td class="n">8.5%</td><td class="n">4종</td><td class="n">2.125%</td></tr>
+<tr><td>전설</td><td class="n">1.5%</td><td class="n">3종</td><td class="n">0.5%</td></tr>
+</tbody>
+</table>
+</div>
+<h3>검술별 확률 (16종)</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>이름</th><th>등급</th><th>확률</th></tr></thead>
+<tbody>
+<tr><td>검기 폭풍</td><td>전설</td><td class="n">0.5%</td></tr>
+<tr><td>용의 숨결</td><td>전설</td><td class="n">0.5%</td></tr>
+<tr><td>천벌의 망치</td><td>전설</td><td class="n">0.5%</td></tr>
+<tr><td>낙뢰검</td><td>영웅</td><td class="n">2.125%</td></tr>
+<tr><td>단두 일섬</td><td>영웅</td><td class="n">2.125%</td></tr>
+<tr><td>대장장이의 일격</td><td>영웅</td><td class="n">2.125%</td></tr>
+<tr><td>질풍 연격</td><td>영웅</td><td class="n">2.125%</td></tr>
+<tr><td>거인 사냥</td><td>희귀</td><td class="n">6%</td></tr>
+<tr><td>담금질</td><td>희귀</td><td class="n">6%</td></tr>
+<tr><td>매의 눈</td><td>희귀</td><td class="n">6%</td></tr>
+<tr><td>분신검</td><td>희귀</td><td class="n">6%</td></tr>
+<tr><td>잔향</td><td>희귀</td><td class="n">6%</td></tr>
+<tr><td>급소 찌르기</td><td>일반</td><td class="n">15%</td></tr>
+<tr><td>마무리 일격</td><td>일반</td><td class="n">15%</td></tr>
+<tr><td>바람걸음</td><td>일반</td><td class="n">15%</td></tr>
+<tr><td>회오리 베기</td><td>일반</td><td class="n">15%</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="engraving">4. 각인</h2>
+<p>검 한 자루에 각인 하나가 붙습니다. 새 검이 생길 때(게임 시작, 파괴된 뒤, 상납한 뒤) 뽑힙니다.
+재련은 파편(지금 강화 비용의 3배)을 내고 같은 확률로 다시 뽑는 것입니다. 각인은 돈으로 살 수 없습니다.</p>
+<h3>등급별 확률</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>등급</th><th>확률</th><th>각인 수</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="n">70%</td><td class="n">5종</td></tr>
+<tr><td>희귀</td><td class="n">25%</td><td class="n">3종</td></tr>
+<tr><td>전설</td><td class="n">5%</td><td class="n">2종</td></tr>
+</tbody>
+</table>
+</div>
+<h3>각인별 확률 (10종)</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>이름</th><th>등급</th><th>확률</th></tr></thead>
+<tbody>
+<tr><td>가벼운</td><td>일반</td><td class="n">14%</td></tr>
+<tr><td>금이 간</td><td>일반</td><td class="n">14%</td></tr>
+<tr><td>날카로운</td><td>일반</td><td class="n">14%</td></tr>
+<tr><td>단단한</td><td>일반</td><td class="n">14%</td></tr>
+<tr><td>반짝이는</td><td>일반</td><td class="n">14%</td></tr>
+<tr><td>고집 센</td><td>희귀</td><td class="n">8.3333%</td></tr>
+<tr><td>불굴의</td><td>희귀</td><td class="n">8.3333%</td></tr>
+<tr><td>저주받은</td><td>희귀</td><td class="n">8.3333%</td></tr>
+<tr><td>용의 숨결</td><td>전설</td><td class="n">2.5%</td></tr>
+<tr><td>운명의</td><td>전설</td><td class="n">2.5%</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="relic">4-2. 유물</h2>
+<p>첫 환생부터 열립니다 (그때 1점). 그 뒤로 용에게 검을 바칠 때마다 1점(두 번째 환생부터 2점), 요일 던전을 한 판 마칠 때마다(소탕 포함) 15% 확률로 1점을 얻습니다.
+같은 유물이 겹치면 레벨이 오르고(최대 10), 최대 레벨인 유물이 또 나오면 불씨로 바뀝니다. 유물은 돈으로 살 수 없습니다.</p>
+<h3>등급별 확률</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>등급</th><th>확률</th><th>유물 수</th><th>유물 하나의 확률</th></tr></thead>
+<tbody>
+<tr><td>일반</td><td class="n">62.11%</td><td class="n">5</td><td class="n">12.42%</td></tr>
+<tr><td>희귀</td><td class="n">24.84%</td><td class="n">4</td><td class="n">6.21%</td></tr>
+<tr><td>영웅</td><td class="n">9.94%</td><td class="n">4</td><td class="n">2.48%</td></tr>
+<tr><td>전설</td><td class="n">3.11%</td><td class="n">5</td><td class="n">0.62%</td></tr>
+</tbody>
+</table>
+</div>
+<h3>유물별 확률 (18종)</h3>
+<div class="scroll">
+<table>
+<thead><tr><th>이름</th><th>등급</th><th>확률</th></tr></thead>
+<tbody>
+<tr><td>닳은 망치 머리</td><td>일반</td><td class="n">12.42%</td></tr>
+<tr><td>담금질 집게</td><td>영웅</td><td class="n">2.48%</td></tr>
+<tr><td>용의 송곳니</td><td>전설</td><td class="n">0.62%</td></tr>
+<tr><td>낡은 풀무</td><td>일반</td><td class="n">12.42%</td></tr>
+<tr><td>바람결 숫돌</td><td>희귀</td><td class="n">6.21%</td></tr>
+<tr><td>용의 날개뼈</td><td>전설</td><td class="n">0.62%</td></tr>
+<tr><td>대장장이의 돋보기</td><td>일반</td><td class="n">12.42%</td></tr>
+<tr><td>매의 눈 구슬</td><td>희귀</td><td class="n">6.21%</td></tr>
+<tr><td>용의 눈동자</td><td>영웅</td><td class="n">2.48%</td></tr>
+<tr><td>무딘 줄칼</td><td>희귀</td><td class="n">6.21%</td></tr>
+<tr><td>날 세우는 돌</td><td>영웅</td><td class="n">2.48%</td></tr>
+<tr><td>용의 발톱</td><td>전설</td><td class="n">0.62%</td></tr>
+<tr><td>옛 갑옷 못</td><td>일반</td><td class="n">12.42%</td></tr>
+<tr><td>부러진 첫 검</td><td>희귀</td><td class="n">6.21%</td></tr>
+<tr><td>용의 역린</td><td>전설</td><td class="n">0.62%</td></tr>
+<tr><td>대장장이의 돈주머니</td><td>일반</td><td class="n">12.42%</td></tr>
+<tr><td>금 입힌 모루 조각</td><td>영웅</td><td class="n">2.48%</td></tr>
+<tr><td>용의 보물 한 줌</td><td>전설</td><td class="n">0.62%</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="arena">4-3. 결투장</h2>
+<p>첫 상납 뒤에 열립니다. 도전자는 내 검의 힘에 맞춰 기기 안에서 만들어지는 연습 상대이며 다른 사람이 아닙니다. 이길 확률 = 1 / (1 + (도전자의 전투력 ÷ 내 전투력)<sup>4</sup>)이고,
+아래는 도전자가 나온 순간의 확률입니다 (그 뒤 검이 강해지면 오릅니다 — 게임 화면에 지금의 확률이 적혀 있습니다). 유료 상품으로 확률이 달라지지 않습니다.</p>
+<div class="scroll">
+<table>
+<thead><tr><th>도전자</th><th>전투력</th><th>이길 확률</th><th>점수 (이김 / 짐)</th></tr></thead>
+<tbody>
+<tr><td>약한 도전자</td><td>내 전투력의 0.8배</td><td class="n">70.9%</td><td class="n">+10 / -4</td></tr>
+<tr><td>비슷한 도전자</td><td>내 전투력의 1배</td><td class="n">50%</td><td class="n">+20 / -8</td></tr>
+<tr><td>강한 도전자</td><td>내 전투력의 1.25배</td><td class="n">29.1%</td><td class="n">+34 / -10</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2 id="other">5. 그 밖의 확률</h2>
+<div class="scroll">
+<table>
+<thead><tr><th>무엇</th><th>확률</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td>보스의 보호권</td><td class="n">5%</td><td class="n">그 층의 보스를 역대 처음 잡았을 때 보호권 1개</td></tr>
+<tr><td>황금 몬스터</td><td class="n">0.3%</td><td class="n">일반 몹이 나올 때마다. 연달아 나오지는 않는다</td></tr>
+<tr><td>희귀 연출 (성공)</td><td class="n">2%</td><td class="n">강화가 성공했을 때 특별한 연출이 덧입혀질 확률. 결과에는 영향이 없다</td></tr>
+<tr><td>희귀 연출 (대성공)</td><td class="n">10%</td><td class="n">강화가 대성공했을 때. 결과에는 영향이 없다</td></tr>
+</tbody>
+</table>
+</div>
+<p>희귀 연출은 이미 정해진 결과 위에 덧입혀지는 화면 효과일 뿐입니다. 연출이 실제 결과보다 좋은 결과를 암시하는 일은 없습니다.</p>
+
+<h2 id="paid">6. 유료 상품과 확률</h2>
+<div class="note">
+<p>돈으로 직접 사는 뽑기는 없습니다. 다만 다음 유료 상품에는 뽑기에 쓰는 재화(검술서, 불씨)가 들어 있습니다 — 이 재화로 하는 뽑기는 <b>확률형 아이템</b>입니다:
+<b>불씨 묶음</b>(₩1,100 · 4,400 · 9,900 · 29,000 · 59,000 — 크기마다 처음 한 번은 불씨 2배), <b>불씨 카드</b>(₩4,400 — 사면 바로 불씨 300, 30일 동안 접속한 날 50),
+<b>성장 패키지</b>(₩19,900 — 용에게 검을 바칠 때마다 열리는 칸에서 불씨 · 검술서), <b>검술서 묶음</b>, <b>스타터팩</b>, <b>시즌 패스 유료 트랙</b>. <b>광고 제거 패키지</b>에는 뽑기 재화가 없습니다 (광고 제거 · 2배 타격 · 검 외형).
+그 재화로 하는 뽑기의 확률은 위의 2절(불씨)과 3절(검술서) 그대로이며, 무료로 얻은 재화와 유료로 얻은 재화의 확률은 같습니다. 확률을 바꿀 때는 미리 알립니다.</p>
+<p>강화의 확률은 어떤 상품을 사도 달라지지 않습니다.</p>
+</div>
+<p class="meta">문의 메일은 준비하고 있습니다.</p>
+</main>
+</body>
+</html>
